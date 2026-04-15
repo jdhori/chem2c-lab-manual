@@ -1,0 +1,101 @@
+/* UC Davis Branded Theme Variables */
+
+:root,
+[data-theme="light"] {
+  /* UC Davis brand colors */
+  --aggie-blue: #022851;
+  --aggie-gold: #DAAA00;
+  --aggie-blue-dark: #011a3a;
+
+  /* Surfaces */
+  --bg-primary: #FAFAFA;
+  --bg-secondary: #FFFFFF;
+  --bg-surface: #F0F0F0;
+  --bg-input: #FFFFFF;
+  --bg-header: #022851;
+  --bg-sidebar: #022851;
+  --bg-sidebar-hover: #033a6e;
+  --bg-sidebar-active: #044a8a;
+  --bg-card: #FFFFFF;
+  --bg-code: #f5f5f5;
+  --bg-table-header: #022851;
+  --bg-table-row-alt: #f8f9fa;
+  --bg-search-results: #FFFFFF;
+  --bg-callout: #fdf6e3;
+
+  /* Text */
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #6b6b6b;
+  --text-on-dark: #FFFFFF;
+  --text-on-header: #FFFFFF;
+  --text-link: #022851;
+  --text-link-hover: #DAAA00;
+  --text-table-header: #FFFFFF;
+
+  /* Borders */
+  --border-color: #d0d0d0;
+  --border-light: #e5e5e5;
+  --border-input: #c0c0c0;
+  --border-focus: #DAAA00;
+
+  /* Accents */
+  --accent-gold: #DAAA00;
+  --accent-teal: #B0D0D3;
+  --accent-success: #2e7d32;
+  --accent-warning: #f57c00;
+  --accent-danger: #c62828;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Sidebar width */
+  --sidebar-width: 280px;
+
+  /* Header height */
+  --header-height: 60px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121220;
+  --bg-secondary: #1a1a2e;
+  --bg-surface: #252540;
+  --bg-input: #2a2a45;
+  --bg-header: #0a0a1a;
+  --bg-sidebar: #0a0a1a;
+  --bg-sidebar-hover: #1a1a35;
+  --bg-sidebar-active: #252550;
+  --bg-card: #1e1e35;
+  --bg-code: #1e1e35;
+  --bg-table-header: #0a0a1a;
+  --bg-table-row-alt: #1a1a2e;
+  --bg-search-results: #1e1e35;
+  --bg-callout: #2a2a3e;
+
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+  --text-on-dark: #e0e0e0;
+  --text-on-header: #e0e0e0;
+  --text-link: #7db8e0;
+  --text-link-hover: #DAAA00;
+  --text-table-header: #e0e0e0;
+
+  --border-color: #3a3a55;
+  --border-light: #2a2a45;
+  --border-input: #4a4a65;
+  --border-focus: #c49a00;
+
+  --accent-gold: #c49a00;
+  --accent-teal: #7aa8ab;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
