@@ -57,9 +57,21 @@
 
   /* Sidebar width */
   --sidebar-width: 280px;
+  --sidebar-width-tablet: 260px;
+  --sidebar-width-mobile: min(85vw, 320px);
 
   /* Header height */
   --header-height: 60px;
+  --header-height-mobile: 56px;
+
+  /* Content max-width */
+  --content-max-width: 900px;
+
+  /* Breakpoints (reference) */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1280px;
 }
 
 [data-theme="dark"] {

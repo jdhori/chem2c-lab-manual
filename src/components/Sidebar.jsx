@@ -1,7 +1,8 @@
-import { useState, useRef } from 'react';
-import { NavLink } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useSidebar } from '../contexts/SidebarContext';
 import chapters from '../data/chapters.json';
+import appendixToc from '../data/appendix-toc.json';
 import '../styles/sidebar.css';
 
 const CATEGORIES = [
@@ -10,9 +11,78 @@ const CATEGORIES = [
   { key: 'appendix', label: 'Appendix' },
 ];
 
+const MOBILE_BREAKPOINT = 768;
+
+function AppendixSubTOC({ tabbable, onNavigate }) {
+  const [expanded, setExpanded] = useState({});
+
+  const toggle = (id) => setExpanded(prev => ({ ...prev, [id]: !prev[id] }));
+
+  return (
+    <ul className="sidebar-sublinks sidebar-sublinks--expanded" role="list">
+      {appendixToc.map((section) => {
+        const hasChildren = section.children && section.children.length > 0;
+        const isOpen = expanded[section.id] ?? true; // default open
+        return (
+          <li key={section.id} role="listitem">
+            {hasChildren ? (
+              <>
+                <button
+                  className="sidebar-sublink-toggle"
+                  onClick={() => toggle(section.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={`appx-sub-${section.id}`}
+                  tabIndex={tabbable ? 0 : -1}
+                >
+                  <span className="sidebar-sublink-toggle-icon" aria-hidden="true">
+                    {isOpen ? '▾' : '▸'}
+                  </span>
+                  <span>{section.title}</span>
+                </button>
+                <ul
+                  id={`appx-sub-${section.id}`}
+                  className={`sidebar-sublinks ${isOpen ? 'sidebar-sublinks--expanded' : ''}`}
+                  role="list"
+                >
+                  {section.children.map((child) => (
+                    <li key={child.id} role="listitem">
+                      <NavLink
+                        to={`/chapter/appendix#${child.id}`}
+                        className="sidebar-sublink sidebar-sublink--h4"
+                        tabIndex={tabbable ? 0 : -1}
+                        onClick={onNavigate}
+                      >
+                        {child.title}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <NavLink
+                to={`/chapter/appendix#${section.id}`}
+                className="sidebar-sublink"
+                tabIndex={tabbable ? 0 : -1}
+                onClick={onNavigate}
+              >
+                {section.title}
+              </NavLink>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function Sidebar() {
   const { isOpen, side, close } = useSidebar();
-  const [expandedSections, setExpandedSections] = useState({ front: true, experiment: true, appendix: true });
+  const location = useLocation();
+  const [expandedSections, setExpandedSections] = useState({
+    front: true,
+    experiment: true,
+    appendix: true,
+  });
   const sectionRefs = useRef({});
 
   const toggleSection = (key) => {
@@ -20,13 +90,33 @@ export default function Sidebar() {
       const next = { ...prev, [key]: !prev[key] };
       if (next[key] && sectionRefs.current[key]) {
         setTimeout(() => {
-          const firstLink = sectionRefs.current[key]?.querySelector('a');
+          const firstLink = sectionRefs.current[key]?.querySelector('a, button');
           firstLink?.focus();
         }, 100);
       }
       return next;
     });
   };
+
+  // Close the sidebar automatically after navigation on mobile.
+  const closeIfMobile = () => {
+    if (typeof window !== 'undefined' &&
+        window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches) {
+      close();
+    }
+  };
+
+  // Scroll element with matching id into view after hash navigation
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    // Defer so the chapter has mounted
+    const t = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [location.hash, location.pathname]);
 
   const grouped = CATEGORIES.map(cat => ({
     ...cat,
@@ -67,7 +157,7 @@ export default function Sidebar() {
               </button>
               <ul
                 id={`sidebar-section-${group.key}`}
-                ref={el => sectionRefs.current[group.key] = el}
+                ref={el => (sectionRefs.current[group.key] = el)}
                 className={`sidebar-links ${expandedSections[group.key] ? 'sidebar-links--expanded' : ''}`}
                 role="list"
               >
@@ -75,13 +165,22 @@ export default function Sidebar() {
                   <li key={ch.id} role="listitem">
                     <NavLink
                       to={ch.id === 'cover' ? '/' : `/chapter/${ch.id}`}
+                      end={ch.id === 'cover'}
                       className={({ isActive }) =>
                         `sidebar-link ${isActive ? 'sidebar-link--active' : ''}`
                       }
                       tabIndex={isOpen ? 0 : -1}
+                      onClick={closeIfMobile}
                     >
                       {ch.title}
                     </NavLink>
+                    {/* Render nested appendix TOC under the Appendix entry */}
+                    {ch.id === 'appendix' && (
+                      <AppendixSubTOC
+                        tabbable={isOpen}
+                        onNavigate={closeIfMobile}
+                      />
+                    )}
                   </li>
                 ))}
               </ul>

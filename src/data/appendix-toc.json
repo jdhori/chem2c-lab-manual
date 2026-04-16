@@ -1,0 +1,491 @@
+[
+  {
+    "id": "_synth__idTextAnchor020",
+    "title": "General Information",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor020",
+        "title": "1. Pre-Laboratory Preparation",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor021",
+        "title": "2. Data Collection",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor022",
+        "title": "3. Unknowns",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor023",
+        "title": "4. Writing A Laboratory Report",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_synth__idTextAnchor026",
+    "title": "Late Work & Policies",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor026",
+        "title": "1. Late Reports",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor027",
+        "title": "2. Laboratory Make-Up Policy",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor028",
+        "title": "3. Laboratory Make-up Procedure",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor029",
+        "title": "4. Plagiarism and Unauthorized Collaboration",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor033",
+    "title": "Safe Laboratory Practices (A-14)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor034",
+        "title": "1. Work Under Supervision",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor035",
+        "title": "2. Follow Instructions",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor036",
+        "title": "3. Safety Equipment",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor037",
+        "title": "4. Practice Good Housekeeping",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor038",
+        "title": "5. Avoid Chemical Contamination",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor039",
+    "title": "Personal Protective Equipment (PPE) (A-16)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor040",
+        "title": "1. Dress Code",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor041",
+        "title": "2. Goggles",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor042",
+        "title": "3. Lab Coat",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor043",
+        "title": "4. Gloves",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_synth__idTextAnchor045",
+    "title": "Emergency Evacuation Procedures",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor045",
+        "title": "1. Prior to Exiting",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor046",
+        "title": "2. Evacuation Routes/Exiting the Building",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor047",
+        "title": "3. Assembly Area",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_synth__idTextAnchor049",
+    "title": "Emergency Procedures",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor049",
+        "title": "1. Medical Emergency",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor050",
+        "title": "2. Major Incident",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor051",
+        "title": "3. Fire Alarm",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor055",
+    "title": "Hazardous Chemicals (A-33)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor056",
+    "title": "Hazardous Waste (A-34)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_synth__idTextAnchor058",
+    "title": "Statistics in Chemistry",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor058",
+        "title": "1. Average and Standard Deviation",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor059",
+        "title": "2. Confidence Limits",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor060",
+        "title": "3. Relative Deviation",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor061",
+        "title": "4. Analysis of Poor Data: Q-test",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor063",
+    "title": "Excel Basics (A-41)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor064",
+    "title": "Calculations in Excel (A-45)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor065",
+    "title": "Graphing in Excel (A-48)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor067",
+    "title": "Handling Solids (A-52)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor068",
+        "title": "1. General Guidelines for Handling Solids",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor069",
+        "title": "2. Quantitative Transfer",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor070",
+        "title": "3. Using the Desiccator",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor071",
+    "title": "Handling Liquids (A-54)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor072",
+        "title": "1. Drawing Solutions from a Reagent Bottle",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor073",
+        "title": "2. Estimating Volume with a Dispo Pipet",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor074",
+        "title": "3. Transferring Liquid",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor075",
+        "title": "4. Capping a Flask with Parafilm",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor077",
+        "title": "5. Measuring Liquid Volumes",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor079",
+    "title": "Common Glassware in the Laboratory (A-57)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor080",
+        "title": "1. Care and Maintenance of Laboratory Glassware",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor081",
+        "title": "2. Beakers",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor082",
+        "title": "3. Erlenmeyer Flasks",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor083",
+        "title": "4. Graduated Cylinder",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor084",
+        "title": "5. Volumetric Flasks",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor085",
+        "title": "6. Burets",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor086",
+        "title": "7. Volumetric Pipet",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor087",
+    "title": "Using the Balance (A-63)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor088",
+        "title": "1. On/Off Switching",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor089",
+        "title": "2. Simple Weighing",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor090",
+        "title": "3. Taring",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor091",
+        "title": "4. Weighing by Difference",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor092",
+    "title": "Using the Centrifuge (A-65)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor093",
+        "title": "1. Procedure",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor094",
+        "title": "2. Safety Precautions",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor095",
+    "title": "Using the Hot Plate (A-66)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor096",
+        "title": "1. Features",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor097",
+        "title": "2. Safety Precautions",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor098",
+    "title": "Heating with a Bunsen Burner (A-68)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor099",
+    "title": "Setting up a Titration Apparatus (A-69)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor100",
+    "title": "Filtration (A-70)",
+    "level": 1,
+    "children": []
+  },
+  {
+    "id": "_idTextAnchor101",
+    "title": "pH Meter Operating Instructions (A-71)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor102",
+        "title": "1. Preparing the pH meter",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor103",
+        "title": "2. Calibrating the pH meter",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor104",
+        "title": "3. Measure the pH of sample",
+        "level": 3,
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "_idTextAnchor105",
+    "title": "Fume Hood Use and Safety (A-75)",
+    "level": 1,
+    "children": [
+      {
+        "id": "_idTextAnchor106",
+        "title": "1. Features of the Fume Hood",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor107",
+        "title": "2. Before using the fume hood",
+        "level": 3,
+        "children": []
+      },
+      {
+        "id": "_idTextAnchor108",
+        "title": "3. Guidelines for working with the fume hood",
+        "level": 3,
+        "children": []
+      }
+    ]
+  }
+]

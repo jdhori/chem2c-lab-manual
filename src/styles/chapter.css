@@ -2,6 +2,31 @@
 
 .chapter-content {
   animation: fadeIn 200ms ease;
+  /* Prevent any child from causing horizontal page scroll */
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Any absolutely-positioned InDesign container should flow normally */
+.chapter-content [class*="_idGenObjectLayout"],
+.chapter-content [id^="_idContainer"] {
+  position: static !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Wrap long words/URLs/formulas instead of overflowing */
+.chapter-content p,
+.chapter-content li,
+.chapter-content td,
+.chapter-content th,
+.chapter-content span,
+.chapter-content div {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 @keyframes fadeIn {
@@ -52,6 +77,14 @@
 .chapter-content p {
   margin-bottom: 1em;
   text-align: justify;
+  hyphens: auto;
+}
+
+/* On narrow screens, justified text looks bad (too many gaps) — go left-aligned */
+@media (max-width: 640px) {
+  .chapter-content p {
+    text-align: left;
+  }
 }
 
 /* Lists */
@@ -65,19 +98,33 @@
   margin-bottom: 0.4em;
 }
 
-/* Tables */
+/* Tables — wrap in a scrollable container instead of going block */
 .chapter-content table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   margin: 1.5em 0;
   font-size: 0.9em;
-  overflow-x: auto;
   display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 @media (min-width: 600px) {
   .chapter-content table {
     display: table;
+    table-layout: auto;
+  }
+}
+
+/* On mobile, allow smaller table font so more fits */
+@media (max-width: 480px) {
+  .chapter-content table {
+    font-size: 0.8em;
+  }
+  .chapter-content th,
+  .chapter-content td {
+    padding: 6px 8px;
   }
 }
 
@@ -108,15 +155,22 @@
 /* Images */
 .chapter-content img {
   max-width: 100%;
+  width: auto;
   height: auto;
   border-radius: 4px;
   margin: 1em 0;
   box-shadow: var(--shadow-sm);
+  display: inline-block;
 }
 
 .chapter-content figure {
   margin: 1.5em 0;
+  max-width: 100%;
   text-align: center;
+}
+
+.chapter-content figure img {
+  max-width: 100%;
 }
 
 .chapter-content figcaption {
@@ -205,6 +259,7 @@
 .chapter-content math {
   font-size: 1.1em;
   padding: 0 0.2em;
+  max-width: 100%;
 }
 
 .chapter-content math[display="block"] {
@@ -212,6 +267,15 @@
   text-align: center;
   margin: 1em 0;
   overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Inline math should never cause a parent paragraph to overflow */
+.chapter-content p math {
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 /* Subscript/superscript in chemical formulas */
@@ -390,6 +454,32 @@
   border: none;
   border-bottom: 1px solid var(--border-light);
   padding-bottom: 0.2em;
+}
+
+/* ========== Responsive heading scaling ========== */
+@media (max-width: 640px) {
+  .chapter-content h1 { font-size: 1.6rem; }
+  .chapter-content h2 { font-size: 1.25rem; }
+  .chapter-content h3 { font-size: 1.1rem; }
+  .chapter-content .Cover-Page_Title { font-size: 1.75rem; }
+  .chapter-content .Cover-Page_Sub-Title { font-size: 1.05rem; }
+  .chapter-content .Cover-Page_Quarter { font-size: 1.2rem; }
+  .chapter-content .appendix-title { font-size: 1.55rem; }
+  .chapter-content .appendix-toc-title { font-size: 1.25rem; }
+  .chapter-content .appendix-section-header,
+  .chapter-content .appendix-main-title { font-size: 1.2rem; }
+  .chapter-content [class*="Main-Section-Title"],
+  .chapter-content [class*="Section-Title"] { font-size: 1.35rem; }
+  .chapter-content .appendix-toc-h3 { margin-left: 1em; }
+  .chapter-content .appendix-toc-h4 { margin-left: 1.75em; }
+}
+
+/* Deeply-indented lists shrink on phone so they don't blow past the edge */
+@media (max-width: 480px) {
+  .chapter-content ul,
+  .chapter-content ol {
+    padding-left: 1.35em;
+  }
 }
 
 /* ========== Dark mode image inversion ========== */

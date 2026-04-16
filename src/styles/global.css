@@ -11,6 +11,8 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -19,6 +21,7 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
+  overflow-x: hidden;
   transition: background-color var(--transition-normal),
               color var(--transition-normal);
 }
@@ -48,18 +51,43 @@ body {
   padding-top: var(--header-height);
 }
 
-/* Main content */
+/* Main content - centered with sidebar-aware padding */
 .main-content {
   flex: 1;
-  padding: 2rem;
-  max-width: 900px;
-  transition: margin-left var(--transition-normal),
-              margin-right var(--transition-normal);
+  min-width: 0;           /* allow flex child to shrink below intrinsic size */
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;          /* centered by default */
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+  transition: margin var(--transition-normal),
+              padding var(--transition-normal);
+}
+
+/* When sidebar is visible on desktop, reserve space AND keep content centered
+   in the remaining viewport width (not just flush left of sidebar). */
+@media (min-width: 769px) {
+  .sidebar-visible.sidebar-left .main-content {
+    margin-left: calc(var(--sidebar-width) + max(0px, (100vw - var(--sidebar-width) - var(--content-max-width)) / 2));
+    margin-right: auto;
+  }
+  .sidebar-visible.sidebar-right .main-content {
+    margin-right: calc(var(--sidebar-width) + max(0px, (100vw - var(--sidebar-width) - var(--content-max-width)) / 2));
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 768px) {
+  .app-layout {
+    padding-top: var(--header-height-mobile);
+  }
   .main-content {
     padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.75rem;
   }
 }
 
@@ -68,6 +96,8 @@ a {
   color: var(--text-link);
   text-decoration: none;
   transition: color var(--transition-fast);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 a:hover {
@@ -107,6 +137,7 @@ input, select, textarea {
   border-radius: 4px;
   padding: 8px 12px;
   font: inherit;
+  font-size: max(16px, 0.95rem);  /* prevent iOS zoom on focus */
   transition: background-color var(--transition-normal),
               border-color var(--transition-normal),
               color var(--transition-normal);
@@ -129,6 +160,7 @@ select {
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -146,17 +178,27 @@ select {
 
 /* Print styles */
 @media print {
-  .header, .sidebar, .skip-link {
+  .header, .sidebar, .skip-link, .search-wrapper {
     display: none !important;
   }
   .main-content {
-    margin-left: 0 !important;
+    margin: 0 !important;
     padding: 0 !important;
     max-width: 100% !important;
   }
   body {
     background: white;
     color: black;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

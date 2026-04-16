@@ -8,9 +8,13 @@
   color: var(--text-on-dark);
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   z-index: 900;
   transition: transform var(--transition-normal),
-              background-color var(--transition-normal);
+              background-color var(--transition-normal),
+              width var(--transition-normal),
+              top var(--transition-normal);
   border-right: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -50,46 +54,48 @@
   transform: translateX(0);
 }
 
-/* Main content margin adapts to sidebar state + side */
-.sidebar-visible.sidebar-left .main-content {
-  margin-left: var(--sidebar-width);
-  margin-right: 0;
-}
-
-.sidebar-visible.sidebar-right .main-content {
-  margin-left: 0;
-  margin-right: var(--sidebar-width);
-}
-
-.sidebar-collapsed .main-content {
-  margin-left: 0;
-  margin-right: 0;
-}
-
 /* Overlay for mobile */
 .sidebar-overlay--mobile {
   display: none;
 }
 
+/* Tablet: narrower sidebar */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: var(--sidebar-width-tablet);
+  }
+}
+
+/* Mobile: overlay with scrim; content never shifts */
 @media (max-width: 768px) {
   .sidebar {
+    top: var(--header-height-mobile);
+    width: var(--sidebar-width-mobile);
+    box-shadow: var(--shadow-lg);
     z-index: 950;
   }
 
   /* On mobile, always slide over content regardless of open state */
   .sidebar-visible.sidebar-left .main-content,
   .sidebar-visible.sidebar-right .main-content {
-    margin-left: 0;
-    margin-right: 0;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
 
   .sidebar-overlay--mobile {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(1px);
     z-index: 940;
+    animation: sidebarScrimFade 200ms ease;
   }
+}
+
+@keyframes sidebarScrimFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 /* Section toggles */
@@ -131,7 +137,7 @@
 }
 
 .sidebar-links--expanded {
-  max-height: 2000px;
+  max-height: 4000px;
 }
 
 .sidebar-link {
@@ -139,12 +145,14 @@
   padding: 0.5rem 1rem 0.5rem 2rem;
   color: var(--text-on-dark);
   font-size: 0.85rem;
+  line-height: 1.35;
   text-decoration: none;
   border-left: 3px solid transparent;
   transition: background-color var(--transition-fast),
               border-color var(--transition-fast),
               color var(--transition-fast);
   opacity: 0.85;
+  word-break: break-word;
 }
 
 /* Right-side sidebar: use border-right instead */
@@ -178,4 +186,91 @@
 .sidebar-link:focus-visible {
   outline: 2px solid var(--accent-gold);
   outline-offset: -2px;
+}
+
+/* Nested subsection links (e.g. Appendix sub-TOC) */
+.sidebar-sublinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.2);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease;
+}
+
+.sidebar-sublinks--expanded {
+  max-height: 4000px;
+}
+
+.sidebar-sublink {
+  display: block;
+  padding: 0.4rem 1rem 0.4rem 2.75rem;
+  color: var(--text-on-dark);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  opacity: 0.7;
+  transition: background-color var(--transition-fast),
+              opacity var(--transition-fast),
+              color var(--transition-fast);
+  word-break: break-word;
+}
+
+.sidebar--right .sidebar-sublink {
+  border-left: none;
+  border-right: 3px solid transparent;
+  padding-left: 1rem;
+  padding-right: 2.75rem;
+}
+
+.sidebar-sublink:hover {
+  background: var(--bg-sidebar-hover);
+  opacity: 1;
+  text-decoration: none;
+  color: var(--text-on-dark);
+}
+
+.sidebar-sublink--h4 {
+  padding-left: 3.75rem;
+  font-size: 0.74rem;
+  opacity: 0.6;
+}
+
+.sidebar--right .sidebar-sublink--h4 {
+  padding-left: 1rem;
+  padding-right: 3.75rem;
+}
+
+.sidebar-sublink-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  color: var(--text-on-dark);
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
+  opacity: 0.9;
+}
+
+.sidebar--right .sidebar-sublink-toggle {
+  padding-left: 1rem;
+  padding-right: 2rem;
+}
+
+.sidebar-sublink-toggle:hover {
+  background: var(--bg-sidebar-hover);
+  opacity: 1;
+}
+
+.sidebar-sublink-toggle-icon {
+  font-size: 0.65rem;
+  width: 1em;
+  flex-shrink: 0;
+  opacity: 0.7;
 }
