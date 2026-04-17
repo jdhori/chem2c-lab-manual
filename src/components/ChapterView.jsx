@@ -1,8 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import '../styles/chapter.css';
+
+// Rewrite root-relative asset paths ("/images/x.png") to respect Vite's
+// configured base path so images resolve correctly on GitHub Pages.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function rewriteAssetUrls(html) {
+  if (!BASE) return html;
+  return html
+    .replace(/(src|href)="\/images\//g, `$1="${BASE}/images/`)
+    .replace(/url\(\/images\//g, `url(${BASE}/images/`);
+}
 
 export default function ChapterView({ chapter }) {
   const contentRef = useRef(null);
+  const html = useMemo(() => rewriteAssetUrls(chapter.html), [chapter.html]);
 
   useEffect(() => {
     // Scroll to top on chapter change
@@ -26,7 +38,7 @@ export default function ChapterView({ chapter }) {
     >
       <div
         ref={contentRef}
-        dangerouslySetInnerHTML={{ __html: chapter.html }}
+        dangerouslySetInnerHTML={{ __html: html }}
       />
     </article>
   );

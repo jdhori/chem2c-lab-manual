@@ -35,7 +35,7 @@ export default function App() {
     <ThemeProvider>
       <FontSizeProvider>
         <SidebarProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <a href="#main-content" className="skip-link">
               Skip to main content
             </a>
